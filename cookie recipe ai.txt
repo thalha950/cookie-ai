@@ -1,0 +1,316 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Lab 🍪</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #fff8f2;
+color: #49352f;
+}
+
+header {
+background: #f7cbd3;
+text-align: center;
+padding: 30px 15px;
+}
+
+header h1 {
+font-size: 36px;
+margin-bottom: 8px;
+}
+
+main {
+max-width: 850px;
+margin: auto;
+padding: 20px;
+}
+
+.hero {
+background: #dce9dc;
+border-radius: 25px;
+text-align: center;
+padding: 35px 20px;
+margin-bottom: 25px;
+}
+
+.hero h2 {
+font-size: 30px;
+margin-bottom: 10px;
+}
+
+.cookie {
+font-size: 85px;
+margin-top: 15px;
+}
+
+.calculator, .instructions {
+background: white;
+padding: 25px;
+border-radius: 22px;
+margin-bottom: 25px;
+box-shadow: 0 5px 20px #00000008;
+}
+
+h2 {
+margin-bottom: 15px;
+}
+
+.controls {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 25px;
+margin: 25px 0;
+}
+
+.controls button {
+background: #f7cbd3;
+border: none;
+border-radius: 12px;
+width: 45px;
+height: 45px;
+font-size: 25px;
+cursor: pointer;
+}
+
+.controls button:hover {
+background: #f0aebb;
+}
+
+#cookieCount {
+font-size: 30px;
+font-weight: bold;
+}
+
+.hint {
+color: #888;
+text-align: center;
+font-size: 13px;
+}
+
+.ingredients {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+margin-top: 25px;
+}
+
+.ingredient {
+padding: 20px;
+border-radius: 17px;
+background: #fce8d9;
+}
+
+.ingredient:nth-child(2n) {
+background: #e5ecdf;
+}
+
+.ingredient:nth-child(3n) {
+background: #f8e0e7;
+}
+
+.ingredient h3 {
+margin-bottom: 8px;
+}
+
+.ingredient p {
+font-size: 21px;
+font-weight: bold;
+}
+
+.step {
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 15px 0;
+border-bottom: 1px solid #eee;
+}
+
+.step span {
+background: #f7cbd3;
+padding: 10px;
+border-radius: 10px;
+font-weight: bold;
+}
+
+.step p {
+line-height: 1.5;
+}
+
+.warning {
+background: #fff1c9;
+padding: 15px;
+border-radius: 12px;
+margin-top: 20px;
+line-height: 1.5;
+}
+
+footer {
+background: #f7cbd3;
+text-align: center;
+padding: 30px;
+}
+
+@media (max-width: 500px) {
+.ingredients {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍪 Cookie Lab</h1>
+<p>Your first baking adventure starts here!</p>
+</header>
+
+<main>
+
+<section class="hero">
+<h2>Let's bake cookies!</h2>
+<p>Never baked before? We've got you.</p>
+<div class="cookie">🍪</div>
+</section>
+
+<section class="calculator">
+<h2>🧁 Recipe Calculator</h2>
+<p>How many cookies do you want to make?</p>
+
+<div class="controls">
+<button id="minus">−</button>
+<span id="cookieCount">12</span>
+<button id="plus">+</button>
+</div>
+
+<p class="hint">
+Change the quantity to update your ingredients.
+</p>
+
+<div id="ingredients" class="ingredients"></div>
+</section>
+
+<section class="instructions">
+<h2>👩‍🍳 How to make them</h2>
+
+<div class="step">
+<span>01</span>
+<p>Preheat your oven to 180°C.</p>
+</div>
+
+<div class="step">
+<span>02</span>
+<p>Mix softened butter with both sugars.</p>
+</div>
+
+<div class="step">
+<span>03</span>
+<p>Add the egg and vanilla extract.</p>
+</div>
+
+<div class="step">
+<span>04</span>
+<p>Add flour, baking soda and salt. Mix gently.</p>
+</div>
+
+<div class="step">
+<span>05</span>
+<p>Fold in your chocolate chips.</p>
+</div>
+
+<div class="step">
+<span>06</span>
+<p>Place spoonfuls of dough on a lined baking tray.</p>
+</div>
+
+<div class="step">
+<span>07</span>
+<p>Bake for around 10–12 minutes until the edges are lightly golden.</p>
+</div>
+
+<p class="warning">
+⚠️ Ask an adult to help with the oven and hot baking tray.
+Let cookies cool before eating.
+</p>
+</section>
+
+</main>
+
+<footer>
+<h2>Happy baking! 💗</h2>
+<p>Made with love at Cookie Lab.</p>
+</footer>
+
+<script>
+let cookieCount = 12;
+
+const recipe = [
+{ name: "🌾 Flour", amount: 180, unit: "g" },
+{ name: "🧈 Butter", amount: 100, unit: "g" },
+{ name: "🍯 Brown sugar", amount: 100, unit: "g" },
+{ name: "🍚 White sugar", amount: 50, unit: "g" },
+{ name: "🥚 Egg", amount: 1, unit: "" },
+{ name: "🍫 Chocolate chips", amount: 120, unit: "g" },
+{ name: "🌼 Vanilla extract", amount: 1, unit: "tsp" },
+{ name: "🥄 Baking soda", amount: 0.5, unit: "tsp" }
+];
+
+const ingredients = document.getElementById("ingredients");
+const countDisplay = document.getElementById("cookieCount");
+
+function updateRecipe() {
+countDisplay.textContent = cookieCount;
+ingredients.innerHTML = "";
+
+recipe.forEach(item => {
+const quantity = item.amount * cookieCount / 12;
+
+const card = document.createElement("div");
+card.className = "ingredient";
+
+const quantityText = Number.isInteger(quantity)
+? quantity
+: Number(quantity.toFixed(2));
+
+const heading = document.createElement("h3");
+heading.textContent = item.name;
+
+const amount = document.createElement("p");
+amount.textContent = quantityText + " " + item.unit;
+
+card.appendChild(heading);
+card.appendChild(amount);
+ingredients.appendChild(card);
+});
+}
+
+document.getElementById("plus").addEventListener("click", () => {
+if (cookieCount < 120) {
+cookieCount++;
+updateRecipe();
+}
+});
+
+document.getElementById("minus").addEventListener("click", () => {
+if (cookieCount > 1) {
+cookieCount--;
+updateRecipe();
+}
+});
+
+updateRecipe();
+</script>
+
+</body>
+</html>
